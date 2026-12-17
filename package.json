@@ -1,0 +1,28 @@
+{
+  "name": "tpm-be-miniproject2-nama-kelas",
+  "version": "1.0.0",
+  "description": "Tanamanku REST API - Express.js, MySQL, Prisma ORM",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "migrate": "prisma migrate dev",
+    "seed": "prisma db seed",
+    "studio": "prisma studio"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "prisma": "^6.16.0"
+  },
+  "license": "ISC"
+}

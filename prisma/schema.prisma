@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// 1 Category punya banyak Plant (1-to-Many)
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(30)
+  description String?  @db.VarChar(100)
+  createdAt   DateTime @default(now())
+  plants      Plant[]
+}
+
+model Plant {
+  id               Int      @id @default(autoincrement())
+  name             String   @unique @db.VarChar(40)
+  location         String   @db.VarChar(20)
+  wateringInterval Int
+  lastWatered      DateTime @db.Date
+  notes            String?  @db.VarChar(120)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Foreign key: setiap Plant wajib punya Category.
+  // Restrict = Category yang masih punya Plant tidak boleh dihapus.
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([categoryId])
+}
