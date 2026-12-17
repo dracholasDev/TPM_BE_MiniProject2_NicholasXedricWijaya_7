@@ -85,6 +85,3 @@ Database harus sudah di-seed.
 | CORS | `app.js` (`cors` middleware) |
 | fetch + async/await + loading/error | `public/src/utils/api.js`, `public/src/app.js` |
 
-## Identitas
-- Nama: NAMA
-- Kelas: KELAS
